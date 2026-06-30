@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LimpiaGest - Gestión de Operaciones</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- BARRA LATERAL (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="logo-icon">🧹</span>
+                <h2 class="logo-text">LimpiaGest</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="vista-inicio" id="nav-inicio">
+                    <span class="nav-icon">🏠</span> Inicio
+                </button>
+                <button class="nav-item" data-target="vista-inventario" id="nav-inventario">
+                    <span class="nav-icon">📦</span> Inventario
+                </button>
+                <button class="nav-item" data-target="vista-cuadrantes" id="nav-cuadrantes">
+                    <span class="nav-icon">📅</span> Cuadrantes
+                </button>
+                <button class="nav-item" data-target="vista-licitaciones" id="nav-licitaciones">
+                    <span class="nav-icon">📋</span> Licitaciones
+                </button>
+                <button class="nav-item" data-target="vista-ajustes" id="nav-ajustes">
+                    <span class="nav-icon">⚙️</span> Ajustes
+                </button>
+            </nav>
+            
+            <div class="user-profile">
+                <div class="avatar">AG</div>
+                <div class="user-info">
+                    <p class="user-name">Alberto García</p>
+                    <p class="user-role">Encargado de Limpieza</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            
+            <!-- VISTA: INICIO -->
+            <section id="vista-inicio" class="content-section active">
+                <header class="section-header">
+                    <h1>Panel de Control</h1>
+                    <p>Bienvenido de nuevo, Alberto. Controla los cuadrantes e inventarios de tus centros de limpieza.</p>
+                </header>
+                
+                <!-- Cards de Resumen -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue">🏢</div>
+                        <div class="stat-data">
+                            <h3 id="num-centros-stat">0</h3>
+                            <p>Centros Activos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-yellow">⚠️</div>
+                        <div class="stat-data">
+                            <h3 id="num-alertas-stat">0</h3>
+                            <p>Alertas de Inventario</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">☁️</div>
+                        <div class="stat-data">
+                            <h3 id="status-drive-stat">Activo</h3>
+                            <p>Google Drive</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Centros Rápidos -->
+                <div class="dashboard-panel">
+                    <div class="panel-header">
+                        <h2>Acciones Rápidas</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="switchTab('vista-inventario')">
+                            <span>📸</span> Procesar Foto de Pedido
+                        </button>
+                        <button class="action-btn" onclick="switchTab('vista-cuadrantes')">
+                            <span>📅</span> Generar Cuadrante Mensual
+                        </button>
+                        <button class="action-btn" onclick="switchTab('vista-licitaciones')">
+                            <span>📋</span> Redactar Nueva Licitación
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA: INVENTARIO -->
+            <section id="vista-inventario" class="content-section">
+                <header class="section-header">
+                    <h1>Inventario y Pedidos Mensuales</h1>
+                    <p>Sube las fotos de los pedidos que envían las limpiadoras. El sistema los transcribirá automáticamente a Excel.</p>
+                </header>
+                
+                <div class="grid-layout">
+                    <!-- Formulario de subida -->
+                    <div class="card-panel">
+                        <h2>1. Cargar Pedido Mensual</h2>
+                        <form id="form-ocr" class="form-container">
+                            <div class="form-group">
+                                <label for="select-centro-inventario">Centro de Limpieza:</label>
+                                <select id="select-centro-inventario" required>
+                                    <option value="">Selecciona un centro...</option>
+                                    <!-- Dinámico -->
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="select-mes-inventario">Mes del Pedido:</label>
+                                    <select id="select-mes-inventario" required>
+                                        <option value="1">Enero</option>
+                                        <option value="2">Febrero</option>
+                                        <option value="3">Marzo</option>
+                                        <option value="4">Abril</option>
+                                        <option value="5">Mayo</option>
+                                        <option value="6">Junio</option>
+                                        <option value="7">Julio</option>
+                                        <option value="8">Agosto</option>
+                                        <option value="9">Septiembre</option>
+                                        <option value="10">Octubre</option>
+                                        <option value="11">Noviembre</option>
+                                        <option value="12">Diciembre</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-anio-inventario">Año:</label>
+                                    <input type="number" id="input-anio-inventario" value="2026" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Foto del Pedido:</label>
+                                <div class="drag-drop-zone" id="drop-zone-pedido">
+                                    <span class="upload-icon">📸</span>
+                                    <p>Arrastra aquí la foto del pedido o haz clic para buscar</p>
+                                    <input type="file" id="file-pedido" accept="image/*" style="display: none;" required>
+                                    <p class="file-name-indicator" id="file-pedido-name"></p>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn" id="btn-procesar-ocr">Procesar Imagen con IA</button>
+                        </form>
+                    </div>
+
+                    <!-- Tabla de Confirmación -->
+                    <div class="card-panel" id="panel-confirmacion-pedido" style="display: none;">
+                        <h2>2. Confirmar Datos Extraídos (OCR)</h2>
+                        <p class="ocr-confidence-info">Confianza de Lectura: <strong id="ocr-confidence-val">0%</strong></p>
+                        
+                        <div class="table-container">
+                            <table id="tabla-ocr-productos">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Cantidad</th>
+                                        <th>Unidad</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-ocr-productos">
+                                    <!-- Filas editables dinámicas -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <button class="add-row-btn" onclick="agregarFilaOCR()">+ Añadir Fila</button>
+
+                        <div class="confirm-actions">
+                            <button class="submit-btn green-btn" onclick="confirmarYGuardarPedido()">
+                                ✅ Generar Excel & Sincronizar Drive
+                            </button>
+                        </div>
+                        
+                        <div id="resultado-descarga-excel" class="download-banner" style="display: none;">
+                            <p>¡Excel generado con éxito!</p>
+                            <a href="#" id="link-descargar-excel" class="download-link">⬇️ Descargar Archivo Excel</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA: CUADRANTES -->
+            <section id="vista-cuadrantes" class="content-section">
+                <header class="section-header">
+                    <h1>Gestión de Cuadrantes de Trabajo</h1>
+                    <p>Configura las tareas de cada centro y exporta los turnos (Mañana/Tarde) a hojas Excel profesionales listas para imprimir.</p>
+                </header>
+
+                <div class="grid-layout">
+                    <!-- Configurar / Crear Centro -->
+                    <div class="card-panel">
+                        <h2>Crear Centro de Limpieza</h2>
+                        <form id="form-nuevo-centro" class="form-container">
+                            <div class="form-group">
+                                <label for="centro-nombre">Nombre del Centro:</label>
+                                <input type="text" id="centro-nombre" placeholder="Ej: Colegio San José" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="centro-direccion">Dirección:</label>
+                                <input type="text" id="centro-direccion" placeholder="Calle, Número...">
+                            </div>
+                            <div class="form-group">
+                                <label for="centro-tipo">Tipología:</label>
+                                <select id="centro-tipo">
+                                    <option value="colegio">Colegio</option>
+                                    <option value="residencia">Residencia</option>
+                                    <option value="oficina">Oficina</option>
+                                    <option value="hospital">Hospital</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Guardar Centro</button>
+                        </form>
+                    </div>
+
+                    <!-- Generador de Cuadrantes -->
+                    <div class="card-panel">
+                        <h2>Generar Cuadrante Mensual</h2>
+                        <div class="form-container">
+                            <div class="form-group">
+                                <label for="select-centro-cuadrante">Selecciona el Centro:</label>
+                                <select id="select-centro-cuadrante">
+                                    <option value="">Selecciona un centro...</option>
+                                    <!-- Dinámico -->
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="select-mes-cuadrante">Mes:</label>
+                                    <select id="select-mes-cuadrante">
+                                        <option value="1">Enero</option>
+                                        <option value="2">Febrero</option>
+                                        <option value="3">Marzo</option>
+                                        <option value="4">Abril</option>
+                                        <option value="5">Mayo</option>
+                                        <option value="6">Junio</option>
+                                        <option value="7">Julio</option>
+                                        <option value="8">Agosto</option>
+                                        <option value="9">Septiembre</option>
+                                        <option value="10">Octubre</option>
+                                        <option value="11">Noviembre</option>
+                                        <option value="12">Diciembre</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-anio-cuadrante">Año:</label>
+                                    <input type="number" id="input-anio-cuadrante" value="2026">
+                                </div>
+                            </div>
+                            <button class="submit-btn" onclick="generarCuadranteExcel()">Generar Cuadrante (.xlsx)</button>
+                            
+                            <div id="resultado-cuadrante-excel" class="download-banner" style="display: none;">
+                                <p>¡Cuadrante mensual generado con éxito!</p>
+                                <a href="#" id="link-descargar-cuadrante" class="download-link">⬇️ Descargar Cuadrante Excel</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA: LICITACIONES -->
+            <section id="vista-licitaciones" class="content-section">
+                <header class="section-header">
+                    <h1>Presentaciones y Licitaciones Públicas</h1>
+                    <p>Genera la estructura de tus proyectos técnicos de limpieza para licitaciones a partir de tus notas e informe fotográfico.</p>
+                </header>
+
+                <div class="grid-layout">
+                    <!-- Formulario de Notas -->
+                    <div class="card-panel">
+                        <h2>Nueva Visita de Licitación</h2>
+                        <form id="form-licitacion" class="form-container">
+                            <div class="form-group">
+                                <label for="notas-licitacion">Notas de la Inspección / Visita:</label>
+                                <textarea id="notas-licitacion" rows="8" placeholder="Ej: Colegio Público en Sevilla. 2 plantas, 10 aulas por planta. Suelos de terrazo en aulas, baños de gres. Necesidad especial: abrillantado de terrazo antes del inicio escolar..." required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Fotos de las dependencias:</label>
+                                <div class="drag-drop-zone" id="drop-zone-licitacion">
+                                    <span class="upload-icon">📸</span>
+                                    <p>Arrastra fotos de la inspección o haz clic para subir</p>
+                                    <input type="file" id="files-licitacion" accept="image/*" multiple style="display: none;">
+                                    <p class="file-name-indicator" id="files-licitacion-names"></p>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn" id="btn-procesar-licitacion">Procesar con IA</button>
+                        </form>
+                    </div>
+
+                    <!-- Confirmar Presentación -->
+                    <div class="card-panel" id="panel-confirmacion-licitacion" style="display: none;">
+                        <h2>Propuesta Técnica Analizada</h2>
+                        <div class="form-container">
+                            <div class="form-group">
+                                <label for="licit-nombre-centro">Nombre del Centro:</label>
+                                <input type="text" id="licit-nombre-centro">
+                            </div>
+                            <div class="form-group">
+                                <label for="licit-referencia">Referencia de Licitación:</label>
+                                <input type="text" id="licit-referencia">
+                            </div>
+                            <div class="form-group">
+                                <label for="licit-m2">Superficie Total (m²):</label>
+                                <input type="number" id="licit-m2">
+                            </div>
+                            <div class="form-group">
+                                <label for="licit-plantas">Número de Plantas:</label>
+                                <input type="number" id="licit-plantas">
+                            </div>
+                            
+                            <button class="submit-btn green-btn" onclick="generarPPTXFinal()">
+                                📊 Generar PowerPoint Licitación
+                            </button>
+                            
+                            <div id="resultado-licitacion-pptx" class="download-banner" style="display: none;">
+                                <p>¡Presentación PowerPoint (.pptx) creada!</p>
+                                <a href="#" id="link-descargar-pptx" class="download-link">⬇️ Descargar PowerPoint</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA: AJUSTES -->
+            <section id="vista-ajustes" class="content-section">
+                <header class="section-header">
+                    <h1>Configuración del Sistema</h1>
+                    <p>Configura las credenciales de los servicios para mantener el sistema operando a coste cero.</p>
+                </header>
+
+                <div class="card-panel select-medium">
+                    <h2>Llave de Inteligencia Artificial (Gemini API)</h2>
+                    <p class="info-paragraph">La API Key de Gemini 2.5 Flash te permite procesar fotos a coste cero. Consigue una gratis en <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>.</p>
+                    
+                    <form id="form-ajustes" class="form-container">
+                        <div class="form-group">
+                            <label for="ajuste-gemini-key">Gemini API Key:</label>
+                            <input type="password" id="ajuste-gemini-key" placeholder="Pega tu clave AIzaSy..." required>
+                        </div>
+                        
+                        <div class="status-indicator">
+                            <span class="status-bullet" id="status-gemini-bullet">🔴</span>
+                            <span id="status-gemini-texto">Desconectado</span>
+                        </div>
+
+                        <div class="status-indicator" style="margin-top: 10px;">
+                            <span class="status-bullet" id="status-drive-bullet">🔴</span>
+                            <span>Google Drive Sync: </span><span id="status-drive-texto">No Configurado</span>
+                            <p class="help-text">Para sincronizar con Drive, crea un archivo 'client_secrets.json' en el directorio de la aplicación.</p>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Guardar Ajustes</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script de control -->
+    <script src="app.js"></script>
+</body>
+</html>
